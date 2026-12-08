@@ -1,0 +1,52 @@
+name: Validate benchmark release
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Runner label with 25 GiB free for full dataset validation
+        type: string
+        default: ubuntu-latest
+      require_complete:
+        description: Require complete dual formal coverage
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Check dataset lock and task catalogs
+        run: |
+          python3 -B benchmark/dataset.py check
+          python3 -B benchmark/validate.py --check-public-docs
+      - name: Restore the matching dataset
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python3 -m pip install huggingface_hub
+          python3 -B benchmark/dataset.py restore
+      - name: Validate inventory and retained assets
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 -B benchmark/validate.py --standalone --require-assets --require-instructions --check-public-docs
+      - name: Validate admitted evaluation packages
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 -B benchmark/evaluation/artifacts.py check
+      - name: Validate additional project generation points
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 -B benchmark/evaluation/project_points.py check
+      - name: Validate nonfunctional issue reference edits
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 -B benchmark/evaluation/issue_edits.py check
+      - name: Require complete coverage when requested
+        if: github.event_name == 'workflow_dispatch' && inputs.require_complete
+        run: python3 -B benchmark/validate.py --require-dual-artifacts

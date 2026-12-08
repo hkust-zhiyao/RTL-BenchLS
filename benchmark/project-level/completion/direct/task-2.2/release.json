@@ -1,0 +1,10 @@
+{
+  "schema": "rtl_benchls_public_layout.v1",
+  "paper_task": "2.2",
+  "paper_name": "Direct Project-level Completion",
+  "frozen_cases": 110,
+  "parent_cases": 34,
+  "source_roots": 19,
+  "case_index_sha256": "d66a0050d564f31eff65bcbccd624ad3712847c2a6305cf84cd5744f367be7d4",
+  "payload_export_state": "bundled_retained_files"
+}

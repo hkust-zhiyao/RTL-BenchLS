@@ -1,0 +1,12 @@
+{
+  "schema": "rtl_benchls.additional_project_formal_points.v1",
+  "version": "additional_formal_points_v1",
+  "generation_tasks": [
+    "1.2",
+    "1.4"
+  ],
+  "additional_formal_point_entries": 85,
+  "cases_with_additional_points": 42,
+  "unique_packages": 45,
+  "historical_denominators_changed": false
+}

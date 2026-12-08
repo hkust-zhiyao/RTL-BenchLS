@@ -1,0 +1,10 @@
+{
+  "schema": "rtl_benchls_public_layout.v1",
+  "paper_task": "2.3",
+  "paper_name": "Round-trip Module-level Completion",
+  "frozen_cases": 1669,
+  "parent_cases": 451,
+  "source_roots": null,
+  "case_index_sha256": "f055f22850afded43bc62b5ec9067bd85e179fcb319761b32ad4cef54eb804c1",
+  "payload_export_state": "bundled_retained_files"
+}

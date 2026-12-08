@@ -1,0 +1,10 @@
+{
+  "schema": "rtl_benchls_public_layout.v1",
+  "paper_task": "3.4",
+  "paper_name": "Round-trip Project-level Debugging",
+  "frozen_cases": 596,
+  "parent_cases": 26,
+  "source_roots": 25,
+  "case_index_sha256": "1d8ec2c65b7124a41589d5405a66555578124a1f5b3d3d716546c98f8d4fc8ec",
+  "payload_export_state": "bundled_retained_files"
+}

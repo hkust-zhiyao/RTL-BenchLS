@@ -1,0 +1,11 @@
+{
+  "schema": "rtl_benchls_public_layout.v1",
+  "paper_task": "3.1",
+  "paper_name": "Direct Module-level Debugging",
+  "frozen_cases": 1564,
+  "parent_cases": 360,
+  "source_roots": null,
+  "case_index_sha256": "66d166052557247a76e6d20c7eed061eaddb122fd07600271593173810bda220",
+  "payload_export_state": "bundled_retained_files",
+  "membership_revision": "replacement_66d166052557247a"
+}

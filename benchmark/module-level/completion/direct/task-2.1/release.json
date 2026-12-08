@@ -1,0 +1,11 @@
+{
+  "schema": "rtl_benchls_public_layout.v1",
+  "paper_task": "2.1",
+  "paper_name": "Direct Module-level Completion",
+  "frozen_cases": 1296,
+  "parent_cases": 273,
+  "source_roots": null,
+  "case_index_sha256": "ea3d6decaa08bacf544c753e9aba383796a6374a69bb0ea840139c6cb4e90f6d",
+  "payload_export_state": "bundled_retained_files",
+  "membership_revision": "replacement_ea3d6decaa08bacf"
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "rtl_benchls_public_layout.v1",
+  "paper_task": "3.2b",
+  "paper_name": "Direct Project-level Debugging (functional issue)",
+  "frozen_cases": 110,
+  "parent_cases": 110,
+  "source_roots": null,
+  "case_index_sha256": "c640fe17b937ba047d5733b2a8ff3f4bf5eeb6de4c74adee8b0abab3092853ad",
+  "payload_export_state": "bundled_retained_files"
+}

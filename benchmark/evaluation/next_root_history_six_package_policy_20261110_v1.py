@@ -1,0 +1,160 @@
+"""Gateway for exact reviewed three-event procedural bisimulation packages."""
+
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+import artifacts
+import issue_preservation as runtime
+
+MODE = 'complete_source_pure_expression_congruence'
+APPROVED_TABLE_SHA = 'fa81c9360efe0ac59a49d7cd9863c05d3061c40dcb529cf2686c462a7dc39857'
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def validate_bound_package(path, package):
+    original_path = Path(path).absolute()
+    require(not any(part.is_symlink() for part in [original_path, *original_path.parents]),
+            'Descriptor and parent directories must be ordinary paths')
+    path = original_path.resolve(strict=True)
+    table = Path(__file__).with_name('next_root_history_six_approved_packages_20261110_v1.json')
+    require(artifacts.digest(table) == APPROVED_TABLE_SHA,
+            'Reviewed root-confirmed package scope changed')
+    approved = json.loads(table.read_text())['packages']
+    digest = artifacts.digest(path)
+    require(digest in approved and package == approved[digest],
+            'Only the exact reviewed original-source package is supported')
+    require(package.get('proof_mode') == MODE
+            and package['case_id'] in ('t1.3.s1p.a17faae873e744a8cf9d', 't1.3.s1p.2f110dcdc1791f2c677f', 't1.3.s1p.fb44c349f11d85e9fcad', 't1.3.s1p.a449b540257b0114686e', 't1.3.s1p.9fb7e2c08d6dd5a2c6a2', 't1.3.s1p.5b2511f70011d78b1002')
+            and package['task_id'] == '1.3'
+            and package['control_evidence']['both_tools_control_pairs_verified'] is True
+            and package['control_evidence']['source_expression_congruence_reviewed'] is True
+            and package['defines'] == package['source_binding']['defines'] == ['SYNTHESIS=1']
+            and package['source_binding']['parameters'] == 'retained defaults'
+            and package['source_expression_contract']['profile'] == 'finite_complete_scalar_logical_equality_context_v1'
+            and package['source_expression_contract']['positive_assumptions'] == []
+            and package['source_expression_contract']['complete_declared_variable_bits'] in [5, 9, 33, 85, 677, 32800]
+            and package['source_expression_contract']['source_known_initial_bits'] in [0]
+            and package['output_bits'] in [4, 10, 12, 18, 32],
+            'Exact qualified source inputs, whole context, all memory/INIT/timing and complete outputs required')
+
+    require(not any(item.is_symlink() for item in path.parent.rglob('*'))
+        and {str(item.relative_to(path.parent)) for item in path.parent.rglob('*') if item.is_file()}
+            == set(package['files']) | {'package.json'}, 'Exact ordinary evaluator file membership changed')
+    for name, entry in package['files'].items():
+        selected = artifacts.safe_path(path.parent, name)
+        require(selected.stat().st_size == entry['size'] and artifacts.digest(selected) == entry['sha256'],
+            'Original source or qualified root-confirm runtime bytes changed')
+
+
+def validate_registered_identity(root, package_path, package):
+    import module_formal as public
+    root = Path(root).resolve(strict=True)
+    require(public.registered_package(root, package['case_id'])
+            == Path(package_path).resolve(strict=True),
+            'The exact new-profile package must be the registered case version')
+    source = artifacts.safe_path(root, package['source_binding']['source_asset'])
+    require(artifacts.digest(source) == package['source_binding']['source_sha256'],
+            'Actual retained source asset differs from the original')
+
+
+def evaluate_via_packaged(package_path, submission, backend, output, *, control=None,
+                          pyslang_path=None, **tools):
+    import module_formal as public
+    package_path = Path(package_path).resolve(strict=True)
+    package = public.load_package(package_path)
+    validate_registered_identity(artifacts.ROOT, package_path, package)
+    output = Path(output).resolve()
+    submission = Path(submission).resolve(strict=True) if submission else None
+    require(not output.exists() and not output.is_relative_to(package_path.parent),
+            'Use a fresh output outside the module package')
+    require(backend in ('open_source', 'commercial'), 'Use a declared evaluation backend')
+    require(submission is None or submission.is_file(), 'A submitted RTL file is required')
+    require((submission is None) != (control is None)
+            and (control is None or control in ('positive', 'negative')),
+            'Use one submitted design or one explicit calibration control')
+    known_tools = {'yosys', 'slang_plugin', 'commercial_executable', 'commercial_runner', 'server', 'timeout'}
+    require(not set(tools) - known_tools, 'Unknown delegated tool option')
+    tools.setdefault('timeout', 60)
+    package_digest = artifacts.digest(package_path)
+    submission_digest = artifacts.digest(submission) if submission else None
+    command = [sys.executable, '-B', str(package_path.parent / 'module_formal.py'),
+               '--package', str(package_path), '--backend', backend, '--output', str(output)]
+    command += ['--submission', str(submission)] if submission else ['--control', control]
+    if pyslang_path is not None:
+        command += ['--pyslang-path', str(pyslang_path)]
+    for name in sorted(tools):
+        if tools[name] is not None:
+            command += ['--' + name.replace('_', '-'), str(tools[name])]
+    # The packaged tool runner owns its original timeout and exact cleanup.
+    completed = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                               universal_newlines=True)
+    result_path = output / 'result.json'
+    require(result_path.is_file(), 'The reviewed packaged evaluator produced no score receipt')
+    result = json.loads(result_path.read_text())
+    expected = {'schema': 'rtl_benchls.module_score.v1', 'task_id': package['task_id'],
+                'case_id': package['case_id'], 'backend': backend, 'control': control,
+                'package_sha256': package_digest, 'proof_scope': package['scope'],
+                'submission_sha256': submission_digest}
+    require(all(result.get(key) == value for key, value in expected.items()),
+            'Packaged score changed its actual source/case/backend/contract bindings')
+    score = result.get('benchmark_score')
+    require(score is None or (type(score) is int and score in (0, 1)), 'Invalid score value')
+    code = 2 if score is None else 0 if score == 1 else 1
+    require(completed.returncode == code, 'Packaged evaluator exit differs from its score')
+    public.load_package(package_path, package_digest)
+    require(submission is None or artifacts.digest(submission) == submission_digest,
+            'Submitted bytes changed while scoring')
+    (output / 'global_delegate.stdout.log').write_text(completed.stdout)
+    (output / 'global_delegate.stderr.log').write_text(completed.stderr)
+    runtime.write_json(output / 'global_delegate.json', {
+        'actual_command': command, 'returncode': completed.returncode,
+        'entrypoint_sha256': artifacts.digest(package_path.parent / 'module_formal.py'),
+        'all_package_hashes_checked_before_execution': True,
+        'global_module_namespace_replaced': False,
+        'native_arguments_or_budgets_modified': False})
+    return result
+
+
+def stage_bound_package(root, relative, backend, control, output, submission=None, identity=None):
+    import module_formal as public
+    require(backend in ('open_source', 'commercial'), 'Unknown evaluation backend')
+    require(control in ('positive', 'negative', 'submission'), 'Unknown evaluation control')
+    path = artifacts.safe_path(root, relative)
+    package = public.load_package(path)
+    validate_registered_identity(root, path, package)
+    require(identity is None or identity == {'task_id': package['task_id'], 'case_id': package['case_id']},
+            'Requested module evaluation identity differs')
+    output = Path(output).resolve()
+    require(not output.exists() and not output.is_relative_to(path.parent),
+            'Use a fresh workspace outside the module package')
+    require((control == 'submission') == (submission is not None),
+            'Only submission scoring takes a submitted RTL file')
+    require(submission is None or Path(submission).is_file(), 'A submitted RTL file is required')
+    output.mkdir(parents=True)
+    evaluator = output / 'evaluator'
+    evaluator.mkdir()
+    for name in [*package['files'], 'package.json']:
+        target = artifacts.safe_path(evaluator, name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(artifacts.safe_path(path.parent, name), target)
+    if control == 'submission':
+        shutil.copyfile(submission, output / 'submission.v')
+    selected = '--submission submission.v' if control == 'submission' else '--control ' + control
+    command = f'python3 -B evaluator/module_formal.py {selected} --backend {backend} --output result'
+    command += ' --slang-plugin "$RTL_BENCHLS_SLANG_PLUGIN" --timeout 60'
+    configuration = {'task_id': package['task_id'], 'case_id': package['case_id'],
+                     'backend': backend, 'control': control, 'top': package['top'],
+                     'contract': package['scope'], 'commands': [command],
+                     'package_sha256': artifacts.digest(path),
+                     'tool': 'Slang complete source-expression congruence' if backend == 'open_source'
+                             else 'Conformal LEC'}
+    runtime.write_json(output / 'evaluation.json', configuration)
+    return configuration

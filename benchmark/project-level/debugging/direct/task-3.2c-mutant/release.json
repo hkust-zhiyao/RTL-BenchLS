@@ -1,0 +1,10 @@
+{
+  "schema": "rtl_benchls_public_layout.v1",
+  "paper_task": "3.2c",
+  "paper_name": "Direct Project-level Debugging (mutant)",
+  "frozen_cases": 681,
+  "parent_cases": 29,
+  "source_roots": 28,
+  "case_index_sha256": "964e6ea83d1801d7cf1995aa1092df36f372a471187c5e56945b832d37d26e76",
+  "payload_export_state": "bundled_retained_files"
+}

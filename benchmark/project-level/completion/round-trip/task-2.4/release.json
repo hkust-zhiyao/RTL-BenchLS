@@ -1,0 +1,10 @@
+{
+  "schema": "rtl_benchls_public_layout.v1",
+  "paper_task": "2.4",
+  "paper_name": "Round-trip Project-level Completion",
+  "frozen_cases": 618,
+  "parent_cases": 62,
+  "source_roots": 45,
+  "case_index_sha256": "577a840a2e92986ea766b88542cce092c5a88d614f1a521f3485083a0ebceb84",
+  "payload_export_state": "bundled_retained_files"
+}

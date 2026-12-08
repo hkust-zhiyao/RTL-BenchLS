@@ -1,0 +1,109 @@
+{
+  "schema": "rtl_benchls_public_layout.v1",
+  "paper_aligned_frozen_cases": 18851,
+  "tasks": [
+    {
+      "task": "1.1",
+      "name": "Direct Module-level Generation",
+      "path": "benchmark/module-level/generation/direct/task-1.1",
+      "frozen_cases": 705,
+      "case_index_sha256": "c6fdfa2249ddcf10093a2351a32215a10460bbba9ec2ce29c1492502427af5e6",
+      "membership_revision": "replacement_c6fdfa2249ddcf10"
+    },
+    {
+      "task": "1.2",
+      "name": "Direct Project-level Generation",
+      "path": "benchmark/project-level/generation/direct/task-1.2",
+      "frozen_cases": 50,
+      "case_index_sha256": "610f1ed686035ef00fdaec5cd79639e0982c1254717c58a54f89258150055a27"
+    },
+    {
+      "task": "1.3",
+      "name": "Round-trip Module-level Generation",
+      "path": "benchmark/module-level/generation/round-trip/task-1.3",
+      "frozen_cases": 9696,
+      "case_index_sha256": "7843ec11eb620553a1f0bd8902d506349e84d9605013dbbcf03ae9ea38df7ba7",
+      "membership_revision": "replacement_7843ec11eb620553"
+    },
+    {
+      "task": "1.4",
+      "name": "Round-trip Project-level Generation",
+      "path": "benchmark/project-level/generation/round-trip/task-1.4",
+      "frozen_cases": 72,
+      "case_index_sha256": "be33abe5961036ad9b0dc4b8f68cab8d6203496f8a420eeffadbbe90c8b7e150"
+    },
+    {
+      "task": "2.1",
+      "name": "Direct Module-level Completion",
+      "path": "benchmark/module-level/completion/direct/task-2.1",
+      "frozen_cases": 1296,
+      "case_index_sha256": "ea3d6decaa08bacf544c753e9aba383796a6374a69bb0ea840139c6cb4e90f6d",
+      "membership_revision": "replacement_ea3d6decaa08bacf"
+    },
+    {
+      "task": "2.2",
+      "name": "Direct Project-level Completion",
+      "path": "benchmark/project-level/completion/direct/task-2.2",
+      "frozen_cases": 110,
+      "case_index_sha256": "d66a0050d564f31eff65bcbccd624ad3712847c2a6305cf84cd5744f367be7d4"
+    },
+    {
+      "task": "2.3",
+      "name": "Round-trip Module-level Completion",
+      "path": "benchmark/module-level/completion/round-trip/task-2.3",
+      "frozen_cases": 1669,
+      "case_index_sha256": "f055f22850afded43bc62b5ec9067bd85e179fcb319761b32ad4cef54eb804c1"
+    },
+    {
+      "task": "2.4",
+      "name": "Round-trip Project-level Completion",
+      "path": "benchmark/project-level/completion/round-trip/task-2.4",
+      "frozen_cases": 618,
+      "case_index_sha256": "577a840a2e92986ea766b88542cce092c5a88d614f1a521f3485083a0ebceb84"
+    },
+    {
+      "task": "3.1",
+      "name": "Direct Module-level Debugging",
+      "path": "benchmark/module-level/debugging/direct/task-3.1",
+      "frozen_cases": 1564,
+      "case_index_sha256": "66d166052557247a76e6d20c7eed061eaddb122fd07600271593173810bda220",
+      "membership_revision": "replacement_66d166052557247a"
+    },
+    {
+      "task": "3.2a",
+      "name": "Direct Project-level Debugging (nonfunctional issue)",
+      "path": "benchmark/project-level/debugging/direct/task-3.2a-nonfunctional-issue",
+      "frozen_cases": 36,
+      "case_index_sha256": "4611bae75f2fb7ce73d56ab42932ddd3b29a8cf491b5dc528b409f9f626e191d"
+    },
+    {
+      "task": "3.2b",
+      "name": "Direct Project-level Debugging (functional issue)",
+      "path": "benchmark/project-level/debugging/direct/task-3.2b-functional-issue",
+      "frozen_cases": 110,
+      "case_index_sha256": "c640fe17b937ba047d5733b2a8ff3f4bf5eeb6de4c74adee8b0abab3092853ad"
+    },
+    {
+      "task": "3.2c",
+      "name": "Direct Project-level Debugging (mutant)",
+      "path": "benchmark/project-level/debugging/direct/task-3.2c-mutant",
+      "frozen_cases": 681,
+      "case_index_sha256": "964e6ea83d1801d7cf1995aa1092df36f372a471187c5e56945b832d37d26e76"
+    },
+    {
+      "task": "3.3",
+      "name": "Round-trip Module-level Debugging",
+      "path": "benchmark/module-level/debugging/round-trip/task-3.3",
+      "frozen_cases": 1648,
+      "case_index_sha256": "ab22f43bf5019899acea28df99e1dca535a4b158b817cc87daeadaec00cc4103"
+    },
+    {
+      "task": "3.4",
+      "name": "Round-trip Project-level Debugging",
+      "path": "benchmark/project-level/debugging/round-trip/task-3.4",
+      "frozen_cases": 596,
+      "case_index_sha256": "1d8ec2c65b7124a41589d5405a66555578124a1f5b3d3d716546c98f8d4fc8ec"
+    }
+  ],
+  "payload_export_state": "bundled_retained_files"
+}

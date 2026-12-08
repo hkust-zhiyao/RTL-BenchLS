@@ -1,0 +1,10 @@
+{
+  "schema": "rtl_benchls_public_layout.v1",
+  "paper_task": "1.4",
+  "paper_name": "Round-trip Project-level Generation",
+  "frozen_cases": 72,
+  "parent_cases": 72,
+  "source_roots": 51,
+  "case_index_sha256": "be33abe5961036ad9b0dc4b8f68cab8d6203496f8a420eeffadbbe90c8b7e150",
+  "payload_export_state": "bundled_retained_files"
+}

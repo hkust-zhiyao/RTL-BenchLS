@@ -1,0 +1,11 @@
+{
+  "schema": "rtl_benchls_public_layout.v1",
+  "paper_task": "1.3",
+  "paper_name": "Round-trip Module-level Generation",
+  "frozen_cases": 9696,
+  "parent_cases": 9696,
+  "source_roots": null,
+  "case_index_sha256": "7843ec11eb620553a1f0bd8902d506349e84d9605013dbbcf03ae9ea38df7ba7",
+  "payload_export_state": "bundled_retained_files",
+  "membership_revision": "replacement_7843ec11eb620553"
+}

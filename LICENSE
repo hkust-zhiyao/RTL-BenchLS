@@ -1,29 +1,28 @@
 RTL-BenchLS dual-licensing summary
 ==================================
 
-The RTL-BenchLS release is split into two parts under two licenses:
+The RTL-BenchLS release is distributed under two licenses:
 
-1. **Benchmark datasets** (everything under `data/` and `results/`) are
-   released under the Creative Commons Attribution 4.0 International License
-   (CC-BY-4.0).
+1. **Benchmark dataset, catalogs, and metadata** (the case catalogs, manifests,
+   instructions, specifications, and verification metadata in `benchmark/` and
+   the companion Hugging Face dataset `shards/`) are released under the Creative
+   Commons Attribution 4.0 International License (CC BY 4.0).
    Full text: https://creativecommons.org/licenses/by/4.0/legalcode
 
-2. **Evaluation framework and example code** (everything else, including the
-   `rtlbenchls/` Python package, the `scripts/` directory, the per-task
-   examples under `tasks/`, and the `docs/` content) is released under the
-   MIT License (below).
+2. **Evaluation framework and utility code** (the Python scripts and evaluation
+   tooling under `benchmark/`, including `dataset.py`, `materialize.py`,
+   `validate.py`, `case_inputs.py`, and `benchmark/evaluation/*.py`) is released
+   under the MIT License (below).
 
-Some designs included in the dataset were derived from upstream open-source
+Designs included in the benchmark are derived from upstream open-source hardware
 projects (e.g., NVDLA, OpenC910, HummingBird E200, picorv32, lowRISC ibex,
-black-parrot). Each retained design carries its original upstream license in
-the `sources.json` field of its JSONL record. CC-BY-4.0 applies only to
-RTL-BenchLS' compilation, curation, and metadata of these designs; the
-designs themselves remain under their respective upstream licenses.
-
-When citing RTL-BenchLS, use the BibTeX entry in the project README.
+black-parrot). Source provenance is recorded in each task's `cases.jsonl`
+(`source_label` / `source_root`). CC BY 4.0 applies only to the RTL-BenchLS
+compilation, curation, and metadata; upstream RTL designs retain their
+respective original licenses.
 
 
-MIT License (for the evaluation framework and example code)
+MIT License (for the evaluation framework and utility code)
 -----------------------------------------------------------
 
 Copyright (c) 2026 RTL-BenchLS authors

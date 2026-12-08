@@ -1,10 +1,10 @@
 # Local Claude Code workspace (skills, staging, scratch)
 .claude/
 
-# Cloned upstream GitHub repos for Task 3 (populated by scripts/clone_repos.py)
+# Local upstream repository caches
 repo_cache/
 
-# Live SSH config (may contain secrets). Only ssh_config.yaml.example is tracked.
+# Local SSH configuration
 config/ssh_config.yaml
 
 # Python
@@ -34,3 +34,41 @@ htmlcov/
 # Logs
 *.log
 logs/
+
+# These logs are hash-verified evidence in the released evaluator packages.
+!/benchmark/evaluation/module_formal/packages/**/*.log
+!/benchmark/evaluation/issue_preservation/packages/**/*.log
+!/benchmark/evaluation/functional_issue/packages/**/*.log
+
+# Internal engineering material is not part of the public release.
+/scope1/
+/scope2/
+/scope3/
+/common/
+/release/
+/slides/
+/Discussion-Vedio/
+/benchmark/review/
+/reorganize_plan.md
+
+# Internal archives, publication preparation, and progress reports.
+/legacy/
+/docs/
+/scripts/
+/results/
+/outputs/
+/checkpoints/
+
+# Dataset shards restore these paths into the checkout.
+/benchmark/assets/
+/benchmark/inputs/
+/benchmark/evaluation/assets/
+/benchmark/evaluation/module_formal/packages/
+/benchmark/evaluation/issue_preservation/packages/
+/benchmark/evaluation/functional_issue/packages/
+/benchmark/evaluation/formal/packages/
+/benchmark/evaluation/formal/manifests/
+/benchmark/evaluation/*.json
+!/benchmark/evaluation/summary.json
+/benchmark/module-level/*/*/task-*/payloads/
+/benchmark/project-level/*/*/task-*/payloads/
